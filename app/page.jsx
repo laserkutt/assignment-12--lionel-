@@ -1,95 +1,125 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import { Table } from 'antd';
+import 'antd/dist/reset.css';
 
-export default function Home() {
+const columns = [
+  {
+    title: 'Nama',
+    dataIndex: 'name',
+    key: 'name',
+  },
+  {
+    title: 'Kelas',
+    dataIndex: 'class',
+    key: 'class',
+  },
+  {
+    title: 'Nilai',
+    dataIndex: 'score',
+    key: 'score',
+  },
+];
+
+const dataSource = [
+  {
+    key: '1',
+    name: 'Budi',
+    class: 'XII-A',
+    score: 95,
+  },
+  {
+    key: '2',
+    name: 'Siti',
+    class: 'XII-B',
+    score: 88,
+  },
+  {
+    key: '3',
+    name: 'Joko',
+    class: 'XII-A',
+    score: 76,
+  },
+  {
+    key: '4',
+    name: 'Mina',
+    class: 'XII-C',
+    score: 91,
+  },
+  {
+    key: '5',
+    name: 'Rudi',
+    class: 'XII-B',
+    score: 80,
+  },
+  {
+    key: '6',
+    name: 'Dewi',
+    class: 'XII-C',
+    score: 98,
+  },
+  {
+    key: '7',
+    name: 'Andi',
+    class: 'XII-A',
+    score: 75,
+  },
+  {
+    key: '8',
+    name: 'Indah',
+    class: 'XII-B',
+    score: 82,
+  },
+  {
+    key: '9',
+    name: 'Yoga',
+    class: 'XII-C',
+    score: 90,
+  },
+  {
+    key: '10',
+    name: 'Lia',
+    class: 'XII-A',
+    score: 85,
+  },
+  {
+    key: '11',
+    name: 'Tono',
+    class: 'XII-B',
+    score: 79,
+  },
+  {
+    key: '12',
+    name: 'Rina',
+    class: 'XII-C',
+    score: 93,
+  },
+];
+
+const TablePagination = () => {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
+    <div style={{
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      minHeight: '100vh',
+      background: '#f0f2f5'
+    }}>
+      <div style={{
+        backgroundColor: 'white',
+        padding: '40px',
+        borderRadius: '10px',
+        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
+        width: '90%',
+        maxWidth: '800px'
+      }}>
+        <h1 style={{ textAlign: 'center', marginBottom: '30px' }}>Daftar Nilai Siswa</h1>
+        <Table 
+          columns={columns} 
+          dataSource={dataSource} 
+          pagination={{ pageSize: 5 }} 
         />
-        <ol>
-          <li>
-            Get started by editing <code>app/page.js</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </div>
     </div>
   );
-}
+};
+
+export default TablePagination;
